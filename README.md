@@ -61,8 +61,10 @@ This role can also install a specific version of terragrunt.
   roles:
     - role: diodonfrost.terragrunt
       vars:
-        terragrunt_version: v0.18.0
+        terragrunt_version: v1.2.4
 ```
+
+The checksum verification needs terragrunt v0.18.1 or later: set `terragrunt_checksum_verify: false` to install an older version.
 
 ## Local Testing
 
