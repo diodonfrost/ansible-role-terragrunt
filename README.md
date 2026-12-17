@@ -78,7 +78,7 @@ To develop or test you'll need to have installed the following:
 * [Python](https://www.python.org/) (including python-pip)
 * [Ansible](https://www.ansible.com/)
 * [Molecule](http://molecule.readthedocs.io/)
-* [Libvirt](https://www.virtualbox.org/) (windows tests only)
+* [Libvirt](https://libvirt.org/) (windows tests only)
 * [Vagrant](https://www.vagrantup.com/downloads.html) (windows tests only)
 
 ### Testing with Docker
@@ -87,20 +87,20 @@ To develop or test you'll need to have installed the following:
 # Install requirements
 pip install -r requirements-dev.txt
 
-# Test ansible role with centos 8
+# Test ansible role with ubuntu 24.04
 molecule test
 
-# Test ansible role with ubuntu 18.04
-image=ansible-ubuntu:18.04 molecule test
+# Test ansible role with ubuntu 26.04
+image=ansible-ubuntu:26.04 molecule test
 
-# Create centos 7 instance
-image=ansible-centos:7 molecule create
+# Create rockylinux 9 instance
+image=ansible-rockylinux:9 molecule create
 
-# Apply role on centos 7 instance
-image=ansible-centos:7 molecule converge
+# Apply role on rockylinux 9 instance
+image=ansible-rockylinux:9 molecule converge
 
-# Launch tests on centos 7 instance
-image=ansible-centos:7 molecule verify
+# Launch tests on rockylinux 9 instance
+image=ansible-rockylinux:9 molecule verify
 ```
 
 ### Testing with Vagrant and Libvirt
