@@ -37,7 +37,7 @@
 - name: Windows | Download Terragrunt
   ansible.windows.win_get_url:
     url: "{{ _terragrunt_release_url }}/terragrunt_windows_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.exe"
-    dest: "{{ terragrunt_path }}terragrunt.exe"
+    dest: '{{ terragrunt_path }}\terragrunt.exe'
     checksum_url: "{{ terragrunt_checksum_url if terragrunt_checksum_verify | bool else omit }}"
     checksum_algorithm: "{{ 'sha256' if terragrunt_checksum_verify | bool else omit }}"
     force: true
