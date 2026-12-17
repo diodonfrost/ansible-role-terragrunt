@@ -12,3 +12,12 @@
         that:
           - terragrunt_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'terragrunt_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - terragrunt_result.rc == 0
+          - lookup('env', 'terragrunt_version') in terragrunt_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'terragrunt_version') != "latest"
