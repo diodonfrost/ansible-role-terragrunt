@@ -4,11 +4,11 @@
 - name: Windows | Get the latest published full release for the repository
   ansible.windows.win_uri:
     url: https://api.github.com/repos/gruntwork-io/terragrunt/releases/latest
-    return_content: yes
+    return_content: true
     headers:
       user-agent: Mozilla/5.0
   register: terragrunt_index
-  check_mode: no
+  check_mode: false
   when: terragrunt_version == "latest"
 
 - name: Windows | Filter the latest Terragrunt version
@@ -25,7 +25,7 @@
 - name: Windows | Check if Terragrunt is present on Windows with the right version
   ansible.windows.win_command: terragrunt --version
   register: terragrunt_installed_version
-  ignore_errors: yes
+  ignore_errors: true
   changed_when: false
   failed_when: false
 
@@ -36,11 +36,11 @@
 
 - name: Windows | Download Terragrunt
   ansible.windows.win_get_url:
-    url: "https://github.com/gruntwork-io/terragrunt/releases/download/{{ terragrunt_version_to_install }}/terragrunt_windows_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.exe"
+    url: "{{ _terragrunt_release_url }}/terragrunt_windows_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.exe"
     dest: "{{ terragrunt_path }}terragrunt.exe"
     checksum_url: "{{ terragrunt_checksum_url if terragrunt_checksum_verify else omit }}"
     checksum_algorithm: "{{ 'sha256' if terragrunt_checksum_verify else omit }}"
-    force: yes
+    force: true
   when: terragrunt_version_to_install not in terragrunt_installed_version.stdout | default('empty')
 
 - name: Windows | Add Terragrunt to PATH

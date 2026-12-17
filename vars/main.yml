@@ -9,4 +9,6 @@ _base_arch:
   armv7l: 'arm'
   armv6l: 'arm'
 
-_terragrunt_checksum_url: "https://github.com/gruntwork-io/terragrunt/releases/download/{{ terragrunt_version_to_install }}/SHA256SUMS"
+_terragrunt_release_url: "https://github.com/gruntwork-io/terragrunt/releases/download/{{ terragrunt_version_to_install }}"
+
+_terragrunt_checksum_url: "{{ _terragrunt_release_url }}/SHA256SUMS"
