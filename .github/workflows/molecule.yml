@@ -29,7 +29,10 @@ jobs:
           - archlinux:latest
           - alpine:latest
         terragrunt_version:
-          - v0.36.0
+          - v1.2.4
+        include:
+          - image: ubuntu:26.04
+            terragrunt_version: latest
 
     steps:
       - name: Checkout repository
